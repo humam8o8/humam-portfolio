@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Humam.AK — Video Editor</title>
+<meta name="description" content="Short-form video editor specialising in Reels & TikToks for creators and brands. Fast turnaround, creative cuts, real results." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0c0b09;
+    --surface: #141310;
+    --surface2: #1c1a16;
+    --accent: #e05a2b;
+    --accent-dim: #a03d18;
+    --text: #f0ece4;
+    --muted: #7a7267;
+    --border: rgba(240,236,228,0.08);
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 2.5rem;
+    background: rgba(12,11,9,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: var(--font-display);
+    font-size: 24px;
+    letter-spacing: 0.06em;
+    color: var(--text);
+  }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    background: var(--accent);
+    color: #fff !important;
+    padding: 7px 16px;
+    border-radius: 4px;
+    font-weight: 500;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--accent-dim) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 2.5rem 4rem;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-text {
+    position: absolute;
+    top: 50%;
+    left: -0.02em;
+    transform: translateY(-50%);
+    font-family: var(--font-display);
+    font-size: clamp(160px, 28vw, 340px);
+    color: rgba(240,236,228,0.03);
+    line-height: 1;
+    pointer-events: none;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    padding: 5px 12px;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+    width: fit-content;
+    text-transform: uppercase;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(64px, 10vw, 120px);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    max-width: 720px;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+    display: block;
+  }
+  .hero p {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 400px;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    position: relative;
+  }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; position: relative; }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    padding: 13px 24px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--accent-dim); transform: translateY(-1px); }
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--text);
+    text-decoration: none;
+    padding: 13px 24px;
+    border-radius: 4px;
+    font-size: 14px;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .btn-outline:hover { border-color: rgba(240,236,228,0.3); transform: translateY(-1px); }
+
+  /* ── STATS ── */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-bottom: 1px solid var(--border);
+  }
+  .stat-item {
+    padding: 2rem 2.5rem;
+    border-right: 1px solid var(--border);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 52px;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 5rem 2.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5vw, 54px);
+    letter-spacing: 0.02em;
+    line-height: 1;
+    margin-bottom: 2.5rem;
+  }
+
+  /* ── PORTFOLIO ── */
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .video-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .video-card:hover { border-color: rgba(224,90,43,0.4); transform: translateY(-2px); }
+  .video-card iframe {
+    width: 100%;
+    aspect-ratio: 9/16;
+    border: none;
+    display: block;
+  }
+  .video-card-meta {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .video-type {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .video-tag {
+    font-size: 11px;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 2px 8px;
+    border-radius: 2px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .about-body {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.85;
+    font-weight: 300;
+  }
+  .about-body strong { color: var(--text); font-weight: 500; }
+  .tools-heading {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    margin-top: 2rem;
+  }
+  .tools-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tool-chip {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .tool-chip:hover { color: var(--text); border-color: rgba(240,236,228,0.2); }
+
+  .about-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .about-right .big-quote {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 7vw, 80px);
+    line-height: 1;
+    color: var(--surface2);
+    letter-spacing: 0.02em;
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 0;
+  }
+  .about-right .big-quote span { color: var(--accent); }
+
+  /* ── REVIEWS ── */
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .review-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .review-card:hover { border-color: rgba(224,90,43,0.3); }
+  .stars { color: var(--accent); font-size: 14px; margin-bottom: 10px; letter-spacing: 2px; }
+  .review-text {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 1rem;
+    font-weight: 300;
+    font-style: italic;
+  }
+  .reviewer-name { font-size: 12px; color: var(--text); font-weight: 500; letter-spacing: 0.04em; }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background: var(--surface);
+    padding: 5rem 2.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .contact-inner { max-width: 600px; }
+  .contact-section h2 {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 6vw, 72px);
+    letter-spacing: 0.02em;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .contact-section p {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    font-weight: 300;
+    line-height: 1.75;
+  }
+  .contact-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .social-row {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+  .social-link:hover { color: var(--text); }
+  .social-link svg { width: 15px; height: 15px; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 1.5rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-logo { font-family: var(--font-display); font-size: 18px; letter-spacing: 0.06em; }
+  .footer-logo span { color: var(--accent); }
+  footer p { font-size: 12px; color: var(--muted); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-tag  { animation: fadeUp 0.5s ease both; animation-delay: 0.1s; opacity: 0; }
+  .hero h1   { animation: fadeUp 0.6s ease both; animation-delay: 0.22s; opacity: 0; }
+  .hero p    { animation: fadeUp 0.6s ease both; animation-delay: 0.36s; opacity: 0; }
+  .hero-ctas { animation: fadeUp 0.6s ease both; animation-delay: 0.48s; opacity: 0; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 680px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { display: none; }
+    .hero { padding: 4rem 1.25rem 3rem; min-height: auto; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat-item:nth-child(3) { grid-column: 1 / -1; border-right: none; }
+    section { padding: 3rem 1.25rem; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .contact-section { padding: 3rem 1.25rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">HUMAM<span>.</span>AK</div>
+  <ul class="nav-links">
+    <li><a href="#portfolio">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Work with me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-text" aria-hidden="true">EDIT</div>
+  <div class="hero-tag">Short-form specialist</div>
+  <h1>Edits that stop <em>the scroll.</em></h1>
+  <p>I create high-energy Reels and TikToks for creators and brands who want content that actually performs. Fast turnaround. Creative cuts. Real results.</p>
+  <div class="hero-ctas">
+    <a class="btn-primary" href="https://wa.me/+963930385201">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.528 5.847L0 24l6.335-1.51A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-4.979-1.355l-.357-.211-3.758.896.933-3.658-.232-.376A9.78 9.78 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+      Message on WhatsApp
+    </a>
+    <a class="btn-outline" href="#portfolio">See my work ↓</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item">
+    <div class="stat-num">50+</div>
+    <div class="stat-label">Videos delivered</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">5★</div>
+    <div class="stat-label">Client satisfaction</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">48h</div>
+    <div class="stat-label">Average turnaround</div>
+  </div>
+</div>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-eyebrow">Portfolio</div>
+  <div class="section-title">Short-form work</div>
+  <div class="portfolio-grid">
+    <div class="video-card">
+      <iframe src="https://www.youtube-nocookie.com/embed/e7gcV8DbRwc?controls=0&rel=0&modestbranding=1" title="Short-form edit 1" allowfullscreen loading="lazy"></iframe>
+      <div class="video-card-meta">
+        <span class="video-type">Reel / Short</span>
+        <span class="video-tag">Short-form</span>
+      </div>
+    </div>
+    <div class="video-card">
+      <iframe src="https://www.youtube-nocookie.com/embed/0c40k_0eDXY?controls=0&rel=0&modestbranding=1" title="Short-form edit 2" allowfullscreen loading="lazy"></iframe>
+      <div class="video-card-meta">
+        <span class="video-type">Reel / Short</span>
+        <span class="video-tag">Short-form</span>
+      </div>
+    </div>
+    <div class="video-card">
+      <iframe src="https://www.youtube-nocookie.com/embed/MMCt9Ra2aKY?controls=0&rel=0&modestbranding=1" title="Short-form edit 3" allowfullscreen loading="lazy"></iframe>
+      <div class="video-card-meta">
+        <span class="video-type">Reel / Short</span>
+        <span class="video-tag">Short-form</span>
+      </div>
+    </div>
+    <div class="video-card">
+      <iframe src="https://www.youtube-nocookie.com/embed/WNxANQESx94?controls=0&rel=0&modestbranding=1" title="Short-form edit 4" allowfullscreen loading="lazy"></iframe>
+      <div class="video-card-meta">
+        <span class="video-type">Reel / Short</span>
+        <span class="video-tag">Short-form</span>
+      </div>
+    </div>
+    <div class="video-card">
+      <iframe src="https://www.youtube-nocookie.com/embed/anqLBWK0mIs?controls=0&rel=0&modestbranding=1" title="Short-form edit 5" allowfullscreen loading="lazy"></iframe>
+      <div class="video-card-meta">
+        <span class="video-type">Reel / Short</span>
+        <span class="video-tag">Short-form</span>
+      </div>
+    </div>
+    <div class="video-card">
+      <iframe src="https://www.youtube-nocookie.com/embed/vrLjI9uWNtc?controls=0&rel=0&modestbranding=1" title="Short-form edit 6" allowfullscreen loading="lazy"></iframe>
+      <div class="video-card-meta">
+        <span class="video-type">Reel / Short</span>
+        <span class="video-tag">Short-form</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-eyebrow">About</div>
+  <div class="about-grid">
+    <div>
+      <div class="section-title">Who I am</div>
+      <p class="about-body">
+        I'm <strong>Humam</strong> — a video editor focused entirely on short-form content. I specialise in fast-paced, high-retention edits that <strong>hook viewers in the first two seconds</strong> and keep them watching till the end.<br><br>
+        Whether you're a content creator, brand, or agency, I'll make your content stand out in a crowded feed. Based in Syria, working with clients worldwide.
+      </p>
+      <div class="tools-heading">Tools &amp; skills</div>
+      <div class="tools-grid">
+        <span class="tool-chip">Premiere Pro</span>
+        <span class="tool-chip">After Effects</span>
+        <span class="tool-chip">CapCut</span>
+        <span class="tool-chip">DaVinci Resolve</span>
+        <span class="tool-chip">Motion graphics</span>
+        <span class="tool-chip">Sound design</span>
+        <span class="tool-chip">Color grading</span>
+        <span class="tool-chip">Subtitles &amp; captions</span>
+      </div>
+    </div>
+    <div class="about-right" aria-hidden="true">
+      <div class="big-quote">FAST</div>
+      <div class="big-quote"><span>BOLD</span></div>
+      <div class="big-quote">CLEAN</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-eyebrow">Reviews</div>
+  <div class="section-title">What clients say</div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Super fast delivery and the edit was exactly what I was looking for. Will definitely be back for more."</p>
+      <div class="reviewer-name">— Verified client</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Humam understood my vibe immediately. The pacing and transitions were on point. Highly recommend."</p>
+      <div class="reviewer-name">— Verified client</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Delivered ahead of schedule with no revisions needed. Really talented editor."</p>
+      <div class="reviewer-name">— Verified client</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Great communication and a final result that exceeded expectations. 10/10."</p>
+      <div class="reviewer-name">— Verified client</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="section-eyebrow">Contact</div>
+    <h2>Ready to work together?</h2>
+    <p>Send me a message on WhatsApp or book a quick call — I'll get back to you within a few hours.</p>
+    <div class="contact-btns">
+      <a class="btn-primary" href="https://wa.me/+963930385201">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.528 5.847L0 24l6.335-1.51A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-4.979-1.355l-.357-.211-3.758.896.933-3.658-.232-.376A9.78 9.78 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+        Message on WhatsApp
+      </a>
+      <a class="btn-outline" href="https://calendly.com/humam_ak/30min">Book a call →</a>
+    </div>
+    <div class="social-row">
+      <a class="social-link" href="https://twitter.com/humam_ak1" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        X / Twitter
+      </a>
+      <a class="social-link" href="https://www.instagram.com/humoo_edits" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        Instagram
+      </a>
+      <a class="social-link" href="https://www.youtube.com/channel/UC195g5LODJ66qtQsI5aAmEA" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        YouTube
+      </a>
+      <a class="social-link" href="https://pensight.com/x/humo_edits" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Pensight
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">HUMAM<span>.</span>AK</div>
+  <p>© 2025 Humam AK. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
